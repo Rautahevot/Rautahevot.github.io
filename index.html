@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-title" content="Junat">
 <meta name="theme-color" content="#15191e">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<title>Junat kartalla</title>
+<title>Suomen rautatieverkosto ja junat</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.min.js"></script>
 <style>
@@ -120,14 +120,14 @@ h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em;white-space:now
 .tr.mu .dir::after{border-bottom-color:#8c949d}
 .maplibregl-ctrl-attrib{font-size:11px}
 .maplibregl-ctrl-bottom-right{padding-bottom:env(safe-area-inset-bottom);padding-right:env(safe-area-inset-right)}
-@media(max-width:600px){.hud{right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 66px)}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.chip{flex:none}.card{bottom:calc(env(safe-area-inset-bottom) + 30px)}}
+@media(max-width:600px){h1{white-space:normal;font-size:15px}.hud{right:calc(env(safe-area-inset-right) + 12px);top:calc(env(safe-area-inset-top) + 66px)}.chips{flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:4px}.chip{flex:none}.card{bottom:calc(env(safe-area-inset-bottom) + 30px)}}
 @media(prefers-reduced-motion:reduce){.status.live i{animation:none}.sw::after{transition:none}}
 </style>
 </head>
 <body>
 <div id="map"></div>
 <header class="hud">
-  <div class="head box"><h1>Junat kartalla</h1><div id="status" class="status"><i></i><span>Yhdistetään…</span></div></div>
+  <div class="head box"><h1>Suomen rautatieverkosto ja junat</h1><div id="status" class="status"><i></i><span>Yhdistetään…</span></div></div>
   <div class="chips" id="chips"></div>
 </header>
 <div class="tools">
@@ -151,7 +151,7 @@ h1{font-size:17px;margin:0;font-weight:700;letter-spacing:-.01em;white-space:now
     <span class="tr t"><b>T</b></span><span>Tavarajuna</span>
     <span class="tr hl"><b>R</b></span><span>Lähijuna</span>
     <span class="tr mu"></span><span>Veturi, vaihtotyö tai ratatyökone</span>
-    <span class="tr ic"><b>IC 9</b><em>+7</em></span><span>Myöhässä vähintään 5 minuuttia</span>
+    <span class="tr ic"><b>IC 9</b><em>+5</em></span><span>Myöhässä vähintään 5 minuuttia</span>
   </div>
   <h2>Asetukset</h2>
   <div class="row"><span>Teema</span><div class="seg" id="theme"><button data-v="auto">Auto</button><button data-v="light">Vaalea</button><button data-v="dark">Tumma</button></div></div>
