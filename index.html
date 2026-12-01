@@ -482,6 +482,20 @@ function addRail() {
   const th = curTheme;
   for (const l of map.getStyle().layers) if (/rail/i.test(l.id)) map.setLayoutProperty(l.id, 'visibility', 'none');
   const before = (map.getStyle().layers.find(l => l.type === 'symbol') || {}).id;
+  // Suomen maarajat korostetusti taustakartan oman rajaviivan päälle. Rajan maatunnukset (adm0_l/adm0_r)
+  // ovat tiilissä vasta zoomitasolta 5, joten sitä kauempaa korostetaan kaikki maarajat.
+  if (map.getSource('openmaptiles')) {
+    const land = ['all', ['==', ['get', 'admin_level'], 2], ['!=', ['get', 'maritime'], 1]];
+    const fin = ['all', land, ['any', ['==', ['get', 'adm0_l'], 'FIN'], ['==', ['get', 'adm0_r'], 'FIN']]];
+    const lw = ['interpolate', ['linear'], ['zoom'], 3, 1.2, 6, 1.8, 10, 2.6, 14, 3.4];
+    const gw = ['interpolate', ['linear'], ['zoom'], 3, 4, 6, 6, 10, 9, 14, 12];
+    const lc = th === 'dark' ? '#c3c9d1' : '#4a515b', gc = th === 'dark' ? 'rgba(255,255,255,.13)' : 'rgba(74,81,91,.16)';
+    for (const [id, f, lo, hi] of [['raja-kaukaa', land, 0, 5], ['raja-suomi', fin, 5, 24]]) {
+      const base = { type: 'line', source: 'openmaptiles', 'source-layer': 'boundary', filter: f, minzoom: lo, maxzoom: hi, layout: { 'line-join': 'round', 'line-cap': 'round' } };
+      map.addLayer({ ...base, id: id + '-hehku', paint: { 'line-color': gc, 'line-width': gw } }, before);
+      map.addLayer({ ...base, id, paint: { 'line-color': lc, 'line-width': lw } }, before);
+    }
+  }
   // valitun junan reitti raiteiden alle hehkuksi
   map.addSource('route', { type: 'geojson', data: EMPTY });
   map.addLayer({ id: 'route', type: 'line', source: 'route', layout: { 'line-cap': 'round', 'line-join': 'round' },
